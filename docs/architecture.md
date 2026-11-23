@@ -46,3 +46,7 @@ Before public sign-up with genuine personal data: verified email, account recove
 
 ## Quality checks
 GitHub Actions has web typecheck/build, cargo fmt/clippy/test and disposable PostgreSQL HTTP smoke covering account lifecycle, artist page, messenger-only guest submission, client inbox, private uploaded image, cross-artist authorization, status and deletion. Manual mobile/WebView checks remain.
+
+## Proposed feature (not yet implemented): AI Tattoo Estimator
+
+A multimodal estimate of tattoo duration is planned as a separate module inside the existing Rust modular monolith. The AI output stays artist-private; only a separate explicit artist approval creates the snapshot a registered/claimed client can read. Existing request statuses do not imply estimate approval. See [ADR 0004](adr/0004-ai-tattoo-estimator.md) and the [implementation plan](ai-estimator-implementation-plan.md). Do not trigger AI on initial request submission: current frontend uploads references only afterward.
